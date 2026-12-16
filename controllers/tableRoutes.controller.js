@@ -446,9 +446,12 @@ function structureRequestData(data){
         requestData.cubetas_entregadas = data.deliveredBuckets;
     }
 
-    if (data.collectedBuckets !== undefined && data.deliveredBuckets !== undefined) {
-        requestData.quiere_recoleccion =
-            Number(data.collectedBuckets) > 0 || Number(data.deliveredBuckets) > 0;
+    if(data.collectedBuckets < 1 && data.deliveredBuckets < 1){
+        requestData.quiere_recoleccion  = false;
+    }
+
+    if(data.collectedBuckets > 0 && data.deliveredBuckets > 0){
+        requestData.quiere_recoleccion  = true;
     }
 
     if(data.notes !== undefined){
@@ -467,6 +470,10 @@ function structureRequestData(data){
         requestData.quiere_productos_extra = true;
     } else if (data.extraProductsDetails?.length === 0) {
         requestData.quiere_productos_extra = false;
+    }
+
+    if(data.collectedBuckets > 0 && !data.wantsCollection){
+        requestData.quiere_recoleccion = true;
     }
 
     if(data.schedule !== undefined){

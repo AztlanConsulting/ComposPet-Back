@@ -222,10 +222,7 @@ const buildRow = (client, request, weekStart) => {
         fecha: requestDate ?? routeDate,
         hasRequest: !!request,
         status: request?.estatus ?? null,
-        wantsCollection: request
-            ? request.quiere_recoleccion === true &&
-            Number(request.cubetas_recolectadas ?? 0) > 0
-            : null,
+        wantsCollection: request?.quiere_recoleccion ?? null,
         wantsExtraProducts: request?.quiere_productos_extra ?? null,
         extraProductsDetails: extraProductsDetail,
         extraProductsArray: extraProductsArray,
